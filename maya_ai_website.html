@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<title>MAYA AI — Personal Assistant</title>
+<style>
+:root{--bg:#070b14;--panel:#101827;--line:#25354b;--cyan:#62e9ff;--blue:#4b8dff;--muted:#91a3b9;--white:#f2f7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 30%,#12223b 0%,#080d18 48%,#050810 100%);color:var(--white);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:18px 16px 30px}.top{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 20px}.brand{font-weight:800;letter-spacing:3px;font-size:20px}.brand span{color:var(--cyan)}.tag{font-size:11px;color:#a7bad0;border:1px solid #2b4058;border-radius:20px;padding:7px 10px}
+.hero{text-align:center;padding:14px 0 20px}.eyebrow{font-size:11px;letter-spacing:3px;color:#9db3ca;text-transform:uppercase}.orb-wrap{height:245px;display:grid;place-items:center;position:relative}.orb{width:174px;height:174px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#d5ffff 0%,#6af2ff 5%,#1684b8 23%,#123b70 49%,#081426 70%);box-shadow:0 0 25px #39cfff99,0 0 70px #168cff66,inset 0 0 28px #8dfaff88;position:relative;animation:float 4s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;inset:-18px;border-radius:50%;border:1px solid #55dfff55;box-shadow:0 0 25px #35caff22}.orb:after{inset:-35px;border-color:#4b8dff33;transform:rotateX(65deg) rotate(25deg)}.orb.listening{animation:pulse .8s ease-in-out infinite alternate}.orbit{position:absolute;width:240px;height:90px;border:1px solid #51cfff55;border-radius:50%;transform:rotate(-24deg);filter:drop-shadow(0 0 8px #3acbff66)}@keyframes float{50%{transform:translateY(-8px)}}@keyframes pulse{to{transform:scale(1.09);filter:brightness(1.35)}}
+h1{font-size:28px;margin:0 0 7px;letter-spacing:.5px}.sub{color:var(--muted);font-size:14px;margin:0}.status{margin:18px auto 0;color:var(--cyan);font-size:12px;letter-spacing:1px;min-height:18px}
+.panel{background:linear-gradient(145deg,#101b2bdf,#0b1321ee);border:1px solid var(--line);border-radius:20px;padding:15px;box-shadow:0 15px 50px #0005}.messages{height:220px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:3px 1px 12px}.msg{max-width:88%;padding:11px 13px;border-radius:14px;font-size:14px;line-height:1.45;white-space:pre-wrap}.bot{align-self:flex-start;background:#17263a;border:1px solid #29425d}.user{align-self:flex-end;background:#123d59;border:1px solid #26749a}.label{font-size:10px;color:#8da7c1;letter-spacing:1.5px;margin:0 0 10px}
+.entry{display:flex;gap:8px;margin-top:12px}.entry input{min-width:0;flex:1;background:#080f1b;border:1px solid #2b4058;border-radius:13px;padding:13px;color:white;font-size:14px;outline:none}.entry input:focus{border-color:var(--cyan)}button{border:0;border-radius:13px;padding:0 15px;font-weight:700;color:#06101c;background:linear-gradient(135deg,var(--cyan),#73aaff);cursor:pointer}.mic{width:52px;height:48px;font-size:20px;background:linear-gradient(135deg,#1c6688,#253d80);color:white;border:1px solid #4b9cc2}.send{height:48px}.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.tool{border:1px solid #273b54;background:#0b1422;border-radius:13px;padding:12px 7px;text-align:center;color:#c8d7e8;font-size:12px;cursor:pointer}.tool b{display:block;font-size:18px;margin-bottom:5px}.note{font-size:11px;color:#7f93aa;line-height:1.5;text-align:center;margin:16px 8px 0}.footer{text-align:center;color:#61748c;font-size:10px;margin-top:22px}
+@media(max-width:420px){.orb-wrap{height:220px}.orb{width:150px;height:150px}.tools{gap:6px}.tool{font-size:11px;padding:10px 4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand">MAYA <span>AI</span></div><div class="tag">PERSONAL ASSISTANT · WEB DEMO</div></header>
+  <section class="hero">
+    <div class="eyebrow">Your voice. Your assistant.</div>
+    <div class="orb-wrap"><div class="orbit"></div><div class="orb" id="orb"></div></div>
+    <h1>नमस्ते! मैं MAYA हूँ।</h1>
+    <p class="sub">बताइए, आज मैं आपकी क्या मदद करूँ?</p>
+    <div class="status" id="status">● READY</div>
+  </section>
+  <section class="panel">
+    <div class="label">CONVERSATION</div>
+    <div class="messages" id="messages">
+      <div class="msg bot">नमस्ते! अभी यह MAYA का शुरुआती वेबसाइट डेमो है। आप लिखकर या माइक्रोफोन से बात कर सकते हैं।</div>
+    </div>
+    <div class="entry">
+      <input id="prompt" placeholder="यहाँ लिखें या बोलें..." autocomplete="off">
+      <button class="mic" id="mic" aria-label="Speak">🎙</button>
+      <button class="send" id="send">भेजें</button>
+    </div>
+    <div class="tools">
+      <div class="tool" data-cmd="time"><b>◷</b>समय बताओ</div>
+      <div class="tool" data-cmd="date"><b>▦</b>आज की तारीख</div>
+      <div class="tool" data-cmd="help"><b>✧</b>मदद</div>
+    </div>
+  </section>
+  <p class="note">ध्यान दें: यह पहला फ्रंटएंड प्रोटोटाइप है। इसमें अभी असली AI सर्वर या फोन का पूरा नियंत्रण जुड़ा नहीं है। माइक्रोफोन और आवाज़ के लिए ब्राउज़र की अनुमति आवश्यक है।</p>
+  <div class="footer">MAYA AI · PHASE 1 WEBSITE PROTOTYPE</div>
+</div>
+<script>
+const $=id=>document.getElementById(id), messages=$('messages');
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;messages.appendChild(d);messages.scrollTop=messages.scrollHeight}
+function speak(text){if(!('speechSynthesis' in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='hi-IN';u.rate=1;window.speechSynthesis.speak(u)}
+function reply(q){
+ const s=q.toLowerCase();let a;
+ if(s.includes('समय')||s.includes('time')) a='अभी समय है '+new Date().toLocaleTimeString('hi-IN',{hour:'2-digit',minute:'2-digit'})+'.';
+ else if(s.includes('तारीख')||s.includes('date')) a='आज की तारीख है '+new Date().toLocaleDateString('hi-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'})+'.';
+ else if(s.includes('मदद')||s.includes('help')) a='आप मुझसे समय और तारीख पूछ सकते हैं। अगले चरण में हम असली AI चैट, ऐप खोलने के सुरक्षित निर्देश और Android सुविधाएँ जोड़ेंगे।';
+ else if(s.includes('hello')||s.includes('नमस्ते')||s.includes('हेलो')) a='नमस्ते! मैं MAYA हूँ। अभी मेरा शुरुआती डेमो चल रहा है।';
+ else a='आपका संदेश मिल गया: “'+q+'”। अभी मैं डेमो मोड में हूँ। असली AI जवाब देने के लिए अगले चरण में AI सेवा जोड़नी होगी।';
+ add(a,'bot');speak(a)
+}
+function send(){const v=$('prompt').value.trim();if(!v)return;add(v,'user');$('prompt').value='';reply(v)}
+$('send').addEventListener('click',send);$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+document.querySelectorAll('.tool').forEach(el=>el.addEventListener('click',()=>{const c=el.dataset.cmd;const q=c==='time'?'समय बताओ':c==='date'?'आज की तारीख बताओ':'मदद';add(q,'user');reply(q)}));
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('mic').addEventListener('click',()=>{
+ if(!SR){$('status').textContent='इस ब्राउज़र में Voice Input उपलब्ध नहीं है';return}
+ const r=new SR();r.lang='hi-IN';r.interimResults=false;r.maxAlternatives=1;
+ $('status').textContent='● सुन रही हूँ...';$('orb').classList.add('listening');
+ r.onresult=e=>{$('prompt').value=e.results[0][0].transcript;send()};
+ r.onerror=e=>{$('status').textContent='Voice error: '+e.error};
+ r.onend=()=>{$('status').textContent='● READY';$('orb').classList.remove('listening')};
+ try{r.start()}catch(e){$('status').textContent='माइक्रोफोन दोबारा टैप करें'}
+});
+</script>
+</body>
+</html>
