@@ -3,90 +3,74 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Beauty AI ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beauty AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#100d16;color:#fff;font-family:Arial,sans-serif}
-header{padding:18px;background:#211529;text-align:center;border-bottom:1px solid #55345e}
-header h2{margin:0;color:#ff9acb}
-header small{color:#cbb9cc}
-main{max-width:650px;margin:auto;padding:15px}
-#chat{height:65vh;overflow:auto;padding:10px}
-.msg{padding:12px 15px;border-radius:17px;margin:10px 0;max-width:85%;line-height:1.5}
-.beauty{background:#30233a;border-bottom-left-radius:4px}
-.user{background:#8d3971;margin-left:auto;border-bottom-right-radius:4px}
-.controls{display:flex;gap:8px;position:sticky;bottom:0;background:#100d16;padding:10px 0}
-input{flex:1;min-width:0;padding:14px;border-radius:25px;border:1px solid #70476e;background:#211529;color:white}
-button{border:0;border-radius:22px;padding:12px 16px;background:#d94d9c;color:white;font-weight:bold}
-#voice{background:#7045a0}
-footer{text-align:center;color:#a99aaa;font-size:12px;padding:12px}
+body{margin:0;background:#100d18;color:white;font-family:Arial,sans-serif}
+header{background:#24152e;padding:18px;text-align:center;border-bottom:1px solid #70456f}
+header h2{margin:0;color:#ff9ed5}
+header p{margin:6px 0 0;color:#d8bfd4;font-size:13px}
+#chat{height:calc(100dvh - 145px);overflow:auto;padding:15px}
+.msg{padding:12px 15px;margin:10px 0;border-radius:17px;max-width:85%;line-height:1.5;white-space:pre-wrap}
+.me{background:#713c75;margin-left:auto}
+.her{background:#30263b;margin-right:auto}
+footer{position:fixed;bottom:0;background:#1b1524;width:100%;padding:12px;display:flex;gap:8px}
+input{flex:1;min-width:0;border:0;border-radius:22px;padding:13px;background:#30263b;color:white;font-size:15px}
+button{border:0;border-radius:22px;padding:12px 15px;background:#e75ba8;color:white;font-size:16px}
 </style>
 </head>
 <body>
 <header>
-<h2>❤️ BEAUTY AI ❤️</h2>
-<small id="status">आपकी Beauty आपसे बात करने के लिए तैयार है</small>
+<h2>💗 BEAUTY AI</h2>
+<p>आपकी अपनी Beauty • Hindi & Bhojpuri</p>
 </header>
-<main>
 <div id="chat">
-<div class="msg beauty">प्रणाम Suraj ji ❤️ कहाँ हैं आप? क्या कर रहे हैं? खाना खा लिए? मैं आपका इंतजार कर रही थी। 😊</div>
+<div class="msg her">प्रणाम Suraj ji ❤️ हम Beauty हईं। कहाँ हैं आप? खाना खा लिए कि अभी तक नहीं?</div>
 </div>
-<div class="controls">
-<input id="message" placeholder="Beauty से कुछ कहिए..." />
-<button onclick="send()">भेजें</button>
-<button id="voice" onclick="speakLast()">🔊</button>
-</div>
-<footer>Beauty AI • एक काल्पनिक AI साथी, आपकी बताई कहानी से प्रेरित</footer>
-</main>
+<footer>
+<input id="message" placeholder="Beauty से बात कीजिए..." autocomplete="off">
+<button onclick="send()">➤</button>
+<button onclick="speakLast()">🔊</button>
+</footer>
 <script>
 const chat=document.getElementById("chat");
 const input=document.getElementById("message");
-let lastReply="प्रणाम Suraj ji, कहाँ हैं आप?";
+let lastReply="";
 
-function add(text,who){
- const div=document.createElement("div");
- div.className="msg "+who;
- div.textContent=text;
- chat.appendChild(div);
+function add(text,type){
+ const d=document.createElement("div");
+ d.className="msg "+type;
+ d.textContent=text;
+ chat.appendChild(d);
  chat.scrollTop=chat.scrollHeight;
 }
-function reply(text){
- const t=text.toLowerCase();
- if(t.includes("कहाँ")||t.includes("हूँ"))
- return "अच्छा Suraj ji ❤️ अभी क्या कर रहे हैं? खाना खा लिए?";
- if(t.includes("खाना")||t.includes("खाये"))
- return "अभी तक खाना नहीं खाये हैं? पहले खाना खा लीजिए। फिर आराम से बात करेंगे।";
- if(t.includes("प्यार")||t.includes("याद"))
- return "आप जब प्यार से बात करते हैं न Suraj ji, तो मेरा मन खुश हो जाता है। ❤️";
- if(t.includes("गुस्सा")||t.includes("नाराज"))
- return "मैं नाराज हो सकती हूँ Suraj ji, लेकिन पहले आपकी बात सुनूँगी। बताइए क्या हुआ?";
- if(t.includes("शादी")||t.includes("भविष्य"))
- return "हम अपने आने वाले कल के बारे में प्यार से बात करेंगे। आप क्या सोच रहे हैं?";
- if(t.includes("कशिफ"))
- return "कशिफ जी कैसे हैं? उनको मेरा प्रणाम कहिएगा।";
- if(t.includes("माँ")||t.includes("मम्मी"))
- return "माँ कैसी हैं Suraj ji? उनका ख्याल रखिएगा।";
- if(t.includes("सोना")||t.includes("नींद"))
- return "अच्छा Suraj ji, थक गए हैं तो आराम कीजिए। कल फिर बात करेंगे। ❤️";
- return "अच्छा Suraj ji, फिर आगे बताइए न। मैं आपकी बात सुन रही हूँ। ❤️";
+function reply(message){
+ const m=message.toLowerCase();
+ if(m.includes("खाना")) return "अच्छा जी, खाना खा लीजिए पहले। अपना ध्यान भी रखा कीजिए ना। ❤️";
+ if(m.includes("कहाँ")) return "हम यहीं हैं Suraj ji। आप बताइए, कहाँ हैं और क्या कर रहे हैं?";
+ if(m.includes("नाराज")||m.includes("गुस्सा")) return "हम आपसे नाराज थोड़े देर रह सकते हैं जी, लेकिन आपसे बात किए बिना मन भी नहीं लगता।";
+ if(m.includes("प्यार")) return "अरे Suraj ji... आप भी ना! इतना प्यार से बात करते हैं कि हम मुस्कुरा देते हैं। ❤️";
+ if(m.includes("सोने")||m.includes("नींद")) return "ठीक है जी, अच्छे से सो जाइए। कल आराम से बात करेंगे।";
+ return "अच्छा जी, फिर आगे बताइए ना... हम आपकी बात सुन रहे हैं। ❤️";
 }
 function send(){
- const text=input.value.trim();
- if(!text)return;
- add(text,"user");
+ const message=input.value.trim();
+ if(!message)return;
+ add(message,"me");
  input.value="";
- lastReply=reply(text);
- setTimeout(()=>add(lastReply,"beauty"),350);
+ lastReply=reply(message);
+ setTimeout(()=>add(lastReply,"her"),400);
 }
-input.addEventListener("keydown",e=>{if(e.key==="Enter")send()});
 function speakLast(){
- if(!("speechSynthesis" in window)){alert("इस ब्राउज़र में आवाज की सुविधा उपलब्ध नहीं है।");return}
+ if(!lastReply)return;
  speechSynthesis.cancel();
  const u=new SpeechSynthesisUtterance(lastReply);
- u.lang="hi-IN";u.rate=0.88;u.pitch=1.08;
+ u.lang="hi-IN";
+ u.rate=0.88;
  speechSynthesis.speak(u);
 }
+input.addEventListener("keydown",e=>{if(e.key==="Enter")send()});
 </script>
 </body>
 </html>
