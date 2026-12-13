@@ -7,70 +7,126 @@
 <title>Beauty AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#100d18;color:white;font-family:Arial,sans-serif}
-header{background:#24152e;padding:18px;text-align:center;border-bottom:1px solid #70456f}
-header h2{margin:0;color:#ff9ed5}
-header p{margin:6px 0 0;color:#d8bfd4;font-size:13px}
-#chat{height:calc(100dvh - 145px);overflow:auto;padding:15px}
-.msg{padding:12px 15px;margin:10px 0;border-radius:17px;max-width:85%;line-height:1.5;white-space:pre-wrap}
-.me{background:#713c75;margin-left:auto}
-.her{background:#30263b;margin-right:auto}
-footer{position:fixed;bottom:0;background:#1b1524;width:100%;padding:12px;display:flex;gap:8px}
-input{flex:1;min-width:0;border:0;border-radius:22px;padding:13px;background:#30263b;color:white;font-size:15px}
-button{border:0;border-radius:22px;padding:12px 15px;background:#e75ba8;color:white;font-size:16px}
+body{margin:0;background:#f5f7f6;font-family:Arial,sans-serif}
+header{background:#16845b;color:white;padding:18px;text-align:center}
+header h2{margin:0}
+header p{margin:5px 0 0;font-size:13px}
+#chat{height:calc(100dvh - 155px);overflow-y:auto;padding:14px}
+.msg{padding:12px 15px;margin:10px 0;border-radius:16px;max-width:85%;white-space:pre-wrap;line-height:1.5}
+.user{background:#d9f5e6;margin-left:auto}
+.beauty{background:white;margin-right:auto}
+#bottom{position:fixed;bottom:0;left:0;right:0;background:white;padding:10px;display:flex;gap:8px}
+input{flex:1;min-width:0;padding:13px;border:1px solid #ccc;border-radius:22px;font-size:16px}
+button{border:0;border-radius:22px;background:#16845b;color:white;padding:12px 17px;font-size:15px}
+#status{text-align:center;color:#777;font-size:12px;padding:5px}
 </style>
 </head>
 <body>
 <header>
-<h2>💗 BEAUTY AI</h2>
-<p>आपकी अपनी Beauty • Hindi & Bhojpuri</p>
+<h2>❤️ Beauty AI</h2>
+<p>आपकी अपनी AI साथी</p>
 </header>
-<div id="chat">
-<div class="msg her">प्रणाम Suraj ji ❤️ हम Beauty हईं। कहाँ हैं आप? खाना खा लिए कि अभी तक नहीं?</div>
-</div>
-<footer>
-<input id="message" placeholder="Beauty से बात कीजिए..." autocomplete="off">
-<button onclick="send()">➤</button>
-<button onclick="speakLast()">🔊</button>
-</footer>
-<script>
-const chat=document.getElementById("chat");
-const input=document.getElementById("message");
-let lastReply="";
 
-function add(text,type){
- const d=document.createElement("div");
- d.className="msg "+type;
- d.textContent=text;
- chat.appendChild(d);
- chat.scrollTop=chat.scrollHeight;
+<div id="chat">
+<div class="msg beauty">प्रणाम Suraj ji ❤️ कैसे हैं आप? खाना खा लिए?</div>
+</div>
+<div id="status">Beauty तैयार है ❤️</div>
+
+<div id="bottom">
+<input id="message" placeholder="Beauty से बात कीजिए..." autocomplete="off">
+<button id="send">भेजें</button>
+</div>
+
+<script>
+const WORKER_URL = "https://beautyai.reviewshoptrendytech.workers.dev/";
+
+const chat = document.getElementById("chat");
+const input = document.getElementById("message");
+const statusText = document.getElementById("status");
+const sendButton = document.getElementById("send");
+
+let history = [];
+
+function addMessage(text, type) {
+  const div = document.createElement("div");
+  div.className = "msg " + type;
+  div.textContent = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
 }
-function reply(message){
- const m=message.toLowerCase();
- if(m.includes("खाना")) return "अच्छा जी, खाना खा लीजिए पहले। अपना ध्यान भी रखा कीजिए ना। ❤️";
- if(m.includes("कहाँ")) return "हम यहीं हैं Suraj ji। आप बताइए, कहाँ हैं और क्या कर रहे हैं?";
- if(m.includes("नाराज")||m.includes("गुस्सा")) return "हम आपसे नाराज थोड़े देर रह सकते हैं जी, लेकिन आपसे बात किए बिना मन भी नहीं लगता।";
- if(m.includes("प्यार")) return "अरे Suraj ji... आप भी ना! इतना प्यार से बात करते हैं कि हम मुस्कुरा देते हैं। ❤️";
- if(m.includes("सोने")||m.includes("नींद")) return "ठीक है जी, अच्छे से सो जाइए। कल आराम से बात करेंगे।";
- return "अच्छा जी, फिर आगे बताइए ना... हम आपकी बात सुन रहे हैं। ❤️";
+
+async function sendMessage() {
+  const message = input.value.trim();
+  if (!message || sendButton.disabled) return;
+
+  input.value = "";
+  addMessage(message, "user");
+
+  history.push({
+    role: "user",
+    parts: [{ text: message }]
+  });
+
+  sendButton.disabled = true;
+  statusText.textContent = "Beauty जवाब सोच रही है... ❤️";
+
+  try {
+    const response = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        contents: history
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "AI से जवाब नहीं मिला");
+    }
+
+    const reply =
+      data.candidates?.[0]?.content?.parts
+        ?.map(part => part.text || "")
+        .join("")
+        .trim();
+
+    if (!reply) throw new Error("खाली जवाब मिला");
+
+    history.push({
+      role: "model",
+      parts: [{ text: reply }]
+    });
+
+    addMessage(reply, "beauty");
+    statusText.textContent = "Beauty ऑनलाइन है ❤️";
+
+    if ("speechSynthesis" in window) {
+      speechSynthesis.cancel();
+      const speech = new SpeechSynthesisUtterance(reply);
+      speech.lang = "hi-IN";
+      speech.rate = 0.9;
+      speech.pitch = 1.05;
+      speechSynthesis.speak(speech);
+    }
+
+  } catch (error) {
+    history.pop();
+    addMessage("माफ कीजिए Suraj ji, अभी कनेक्शन में दिक्कत है। " + error.message, "beauty");
+    statusText.textContent = "कनेक्शन जाँचिए";
+  } finally {
+    sendButton.disabled = false;
+    input.focus();
+  }
 }
-function send(){
- const message=input.value.trim();
- if(!message)return;
- add(message,"me");
- input.value="";
- lastReply=reply(message);
- setTimeout(()=>add(lastReply,"her"),400);
-}
-function speakLast(){
- if(!lastReply)return;
- speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(lastReply);
- u.lang="hi-IN";
- u.rate=0.88;
- speechSynthesis.speak(u);
-}
-input.addEventListener("keydown",e=>{if(e.key==="Enter")send()});
+
+sendButton.addEventListener("click", sendMessage);
+
+input.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") sendMessage();
+});
 </script>
 </body>
 </html>
