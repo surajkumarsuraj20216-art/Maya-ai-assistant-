@@ -77,7 +77,7 @@ main{padding:13px}
 <div class="grid">
 <div class="tile" onclick="openAgent('beauty')">❤️<strong>BEAUTY</strong><small>Personal Companion • चालू</small></div>
 <div class="tile" onclick="openAgent('maya')">🧠<strong>MAYA</strong><small>General AI Assistant • चालू</small></div>
-<div class="tile">⚡<strong>FRIDAY</strong><small>आगे जोड़ा जाएगा</small></div>
+<div class="tile" onclick="openAgent('friday')">⚡<strong>FRIDAY</strong><small>Daily Work Assistant • चालू</small></div>
 <div class="tile">🛡️<strong>JARVIS</strong><small>आगे जोड़ा जाएगा</small></div>
 <div class="tile">🕶️<strong>VENOM</strong><small>आगे जोड़ा जाएगा</small></div>
 <div class="tile">🔱<strong>ULTRON</strong><small>आगे जोड़ा जाएगा</small></div>
@@ -133,7 +133,7 @@ main{padding:13px}
 </div>
 <div class="panel">
 <h3>Personalization</h3>
-<p class="sub">Beauty और MAYA के व्यक्तित्व उनके अलग-अलग निर्देशों से नियंत्रित होते हैं।</p>
+<p class="sub">BEAUTY, MAYA और FRIDAY के अलग-अलग निर्देश हैं।</p>
 </div>
 <div class="panel">
 <h3>About</h3>
@@ -146,7 +146,7 @@ main{padding:13px}
 <script>
 const WORKER_URL="https://beautyai.reviewshoptrendytech.workers.dev/";
 let agent="beauty";
-let histories={beauty:[],maya:[]};
+let histories={beauty:[],maya:[],friday:[]};
 let voiceEnabled=true;
 const chat=document.getElementById("chat");
 const input=document.getElementById("message");
@@ -159,12 +159,22 @@ function showPage(id){
 }
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 
+function agentInfo(name){
+ const info={
+  beauty:{title:"❤️ Beauty Chat",subtitle:"आपकी अपनी AI साथी",placeholder:"Beauty से बात कीजिए..."},
+  maya:{title:"🧠 MAYA Assistant",subtitle:"General AI Assistant",placeholder:"MAYA से सवाल पूछिए..."},
+  friday:{title:"⚡ FRIDAY Assistant",subtitle:"Daily Work AI Assistant",placeholder:"FRIDAY को अपना काम बताइए..."}
+ };
+ return info[name]||info.beauty;
+}
+
 function openAgent(name){
  agent=name;
+ const info=agentInfo(name);
  showPage("chatpage");
- document.getElementById("agentTitle").textContent=name==="beauty"?"❤️ Beauty Chat":"🧠 MAYA Assistant";
- document.getElementById("agentSubtitle").textContent=name==="beauty"?"आपकी अपनी AI साथी":"आपकी Smart General AI Assistant";
- input.placeholder=name==="beauty"?"Beauty से बात कीजिए...":"MAYA से सवाल पूछिए...";
+ document.getElementById("agentTitle").textContent=info.title;
+ document.getElementById("agentSubtitle").textContent=info.subtitle;
+ input.placeholder=info.placeholder;
  renderChat();
 }
 
@@ -172,7 +182,12 @@ function renderChat(){
  chat.innerHTML="";
  const list=histories[agent];
  if(!list.length){
-  addMessage(agent==="beauty"?"प्रणाम Suraj ji ❤️ कैसे हैं आप? खाना खा लिए?":"नमस्ते Suraj ji! मैं MAYA हूँ। बताइए, आज मैं आपकी क्या मदद करूँ?","ai");
+  const welcome={
+   beauty:"प्रणाम Suraj ji ❤️ कैसे हैं आप? खाना खा लिए?",
+   maya:"नमस्ते Suraj ji! मैं MAYA हूँ। बताइए, आज मैं आपकी क्या मदद करूँ?",
+   friday:"नमस्ते Suraj ji! मैं FRIDAY हूँ। आज आपके कौन-कौन से काम पूरे करने हैं?"
+  };
+  addMessage(welcome[agent],"ai");
   return;
  }
  list.forEach(m=>addMessage(m.parts[0].text,m.role==="user"?"user":"ai"));
@@ -187,7 +202,7 @@ function addMessage(text,type){
 }
 
 function loadHistory(){
- for(const name of ["beauty","maya"]){
+ for(const name of ["beauty","maya","friday"]){
   try{
    histories[name]=JSON.parse(localStorage.getItem("history_"+name)||"[]");
    if(!Array.isArray(histories[name]))histories[name]=[];
@@ -270,13 +285,18 @@ function saveNotes(){
 document.getElementById("notes").value=localStorage.getItem("beauty_notes")||"";
 function calculate(){
  const s=document.getElementById("calcInput").value.trim();
- if(!/^[0-9+\-*/().%\s]+$/.test(s)){document.getElementById("calcResult").textContent="सही गणित लिखें";return;}
- try{document.getElementById("calcResult").textContent="उत्तर: "+Function('"use strict";return ('+s+')')();}
- catch(e){document.getElementById("calcResult").textContent="गलत हिसाब";}
+ if(!/^[0-9+\-*/().%\s]+$/.test(s)){
+  document.getElementById("calcResult").textContent="सही गणित लिखें";return;
+ }
+ try{
+  document.getElementById("calcResult").textContent="उत्तर: "+Function('"use strict";return ('+s+')')();
+ }catch(e){
+  document.getElementById("calcResult").textContent="गलत हिसाब";
+ }
 }
 loadHistory();
 openAgent("beauty");
 </script>
 </body>
-                                                                                                              </html>
-                                                                                                              
+ </html>
+ 
