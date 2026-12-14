@@ -3,321 +3,319 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Beauty AI ❤️</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beauty AI Smart Assistant</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4f7f5;font-family:Arial,sans-serif;color:#222}
-header{background:#16845b;color:white;padding:17px;text-align:center}
-header h2{margin:0;font-size:23px}
-header p{margin:5px 0 0;font-size:13px}
-#status{text-align:center;font-size:12px;color:#666;padding:8px}
-#chat{height:calc(100dvh - 190px);overflow-y:auto;padding:12px}
-.msg{padding:12px 15px;margin:10px 0;border-radius:17px;max-width:87%;white-space:pre-wrap;line-height:1.55;overflow-wrap:anywhere}
-.user{background:#d9f5e6;margin-left:auto;border-bottom-right-radius:5px}
-.beauty{background:white;margin-right:auto;border-bottom-left-radius:5px;box-shadow:0 1px 4px #ddd}
-#bottom{position:fixed;bottom:0;left:0;right:0;background:white;padding:10px;box-shadow:0 -2px 8px #ddd}
-#controls{display:flex;gap:7px;align-items:center}
-input{flex:1;min-width:0;padding:13px;border:1px solid #ccc;border-radius:24px;font-size:16px;outline:none}
-button{border:0;border-radius:22px;background:#16845b;color:white;padding:12px 14px;font-size:15px}
-button:disabled{opacity:.5}
-.tools{display:flex;justify-content:center;gap:10px;margin-top:8px}
-.tools button{background:#e8f4ed;color:#176b4b;font-size:13px;padding:8px 13px}
-#note{text-align:center;font-size:10px;color:#888;margin-top:7px}
+body{margin:0;background:#101714;color:#f3fff8;font-family:Arial,sans-serif}
+header{height:65px;background:#17251e;border-bottom:1px solid #30473a;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:5}
+.brand{font-size:20px;font-weight:bold;color:#55e6a0}
+#status{font-size:11px;color:#a4c9b3}
+.layout{display:flex;min-height:calc(100dvh - 65px)}
+nav{width:190px;background:#142019;padding:14px 9px;border-right:1px solid #30473a}
+nav button{display:block;width:100%;text-align:left;margin:5px 0;padding:13px 12px;background:transparent;color:#d8e9df;border:0;border-radius:10px;font-size:14px}
+nav button.active,nav button:hover{background:#214a35;color:#65f0a8}
+main{flex:1;min-width:0;padding:18px;max-width:1100px;margin:auto;width:100%}
+h1{font-size:25px;margin:4px 0 8px}
+.sub{color:#a8bdb0;font-size:13px;line-height:1.5}
+.panel{background:#192820;border:1px solid #30473a;border-radius:15px;padding:17px;margin:13px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:#1b2c22;border:1px solid #355341;border-radius:13px;padding:17px;min-height:105px}
+.tile strong{display:block;margin:8px 0;color:#6aeda9}
+.tile small{color:#a8bdb0;line-height:1.5}
+button{cursor:pointer}
+.action{background:#16845b;color:white;border:0;padding:11px 15px;border-radius:10px;font-size:14px}
+.secondary{background:#294536;color:#dffff0;border:1px solid #456d53;padding:10px 13px;border-radius:10px}
+#chat{height:calc(100dvh - 285px);min-height:260px;overflow-y:auto;padding:10px;background:#111b15;border-radius:12px}
+.msg{padding:12px 14px;margin:9px 0;border-radius:15px;max-width:88%;white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere}
+.user{background:#205c3d;margin-left:auto}
+.beauty{background:#26372c;margin-right:auto}
+#controls{display:flex;gap:7px;margin-top:10px}
+input,textarea{width:100%;min-width:0;padding:13px;background:#101a14;color:white;border:1px solid #45604e;border-radius:10px;font-size:15px}
+#message{flex:1}
+.toolrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.section{display:none}
+.section.show{display:block}
+.muted{color:#a8bdb0;font-size:12px}
+footer{color:#84988a;font-size:11px;text-align:center;padding:16px}
+@media(max-width:650px){
+.layout{display:block;padding-bottom:65px}
+nav{position:fixed;bottom:0;left:0;right:0;width:100%;height:61px;z-index:10;display:flex;overflow-x:auto;padding:5px;background:#17251e;border-top:1px solid #30473a}
+nav button{flex:1;min-width:65px;text-align:center;padding:9px 5px;font-size:11px;margin:0}
+main{padding:14px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tile{padding:12px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<h2>❤️ Beauty AI</h2>
-<p>आपकी अपनी AI साथी</p>
+<div class="brand">❤️ BEAUTY AI</div>
+<div id="status">● ONLINE</div>
 </header>
 
-<div id="status">Beauty ऑनलाइन है ❤️</div>
+<div class="layout">
+<nav>
+<button class="active" data-page="home">🏠 Home</button>
+<button data-page="chatpage">💬 Beauty Chat</button>
+<button data-page="agents">🤖 AI Agents</button>
+<button data-page="apps">📱 Apps</button>
+<button data-page="tools">🧰 Tools</button>
+<button data-page="settings">⚙️ Settings</button>
+</nav>
 
+<main>
+
+<section id="home" class="section show">
+<h1>Welcome, Suraj ji ❤️</h1>
+<p class="sub">आपके अपने Smart AI Assistant में आपका स्वागत है।</p>
+<div class="panel">
+<h2>❤️ Beauty AI</h2>
+<p class="sub">आपकी AI साथी। बात कीजिए, सवाल पूछिए और अपने काम में मदद लीजिए।</p>
+<button class="action" onclick="showPage('chatpage')">Beauty से बात करें</button>
+</div>
+<h3>आपका Smart Dashboard</h3>
+<div class="grid">
+<div class="tile" onclick="showPage('chatpage')">💬<strong>Beauty Chat</strong><small>AI से बातचीत करें</small></div>
+<div class="tile" onclick="showPage('agents')">🤖<strong>AI Agents</strong><small>अलग-अलग AI सहायक</small></div>
+<div class="tile" onclick="showPage('apps')">📱<strong>Apps</strong><small>ऐप्स और सेवाएँ</small></div>
+<div class="tile" onclick="showPage('tools')">🧰<strong>Tools</strong><small>काम के उपयोगी टूल</small></div>
+</div>
+</section>
+
+<section id="chatpage" class="section">
+<h1>❤️ Beauty Chat</h1>
+<p class="sub">Beauty से हिंदी और भोजपुरी में बात कीजिए।</p>
 <div id="chat">
 <div class="msg beauty">प्रणाम Suraj ji ❤️ कैसे हैं आप? खाना खा लिए?</div>
 </div>
-
-<div id="bottom">
 <div id="controls">
 <input id="message" placeholder="Beauty से बात कीजिए..." autocomplete="off">
-<button id="send">भेजें</button>
+<button class="action" id="send">भेजें</button>
 </div>
-<div class="tools">
-<button id="mic">🎙️ बोलें</button>
-<button id="voice">🔊 आवाज़ बंद</button>
-<button id="clear">🗑️ चैट साफ़</button>
+<div class="toolrow">
+<button class="secondary" id="mic">🎙️ बोलें</button>
+<button class="secondary" id="voice">🔊 आवाज़ बंद</button>
+<button class="secondary" id="clear">🗑️ चैट साफ़</button>
 </div>
-<div id="note">बातचीत इस मोबाइल के ब्राउज़र में सेव रहेगी।</div>
+</section>
+
+<section id="agents" class="section">
+<h1>🤖 AI Agents</h1>
+<p class="sub">यहाँ अलग-अलग काम के लिए AI Agents का Dashboard तैयार किया जा रहा है।</p>
+<div class="grid">
+<div class="tile">❤️<strong>BEAUTY</strong><small>Personal AI Companion</small><p><span class="muted">मुख्य चैट उपलब्ध</span></p><button class="action" onclick="showPage('chatpage')">Open Chat</button></div>
+<div class="tile">🧠<strong>MAYA</strong><small>General AI Assistant</small><p class="muted">अगले चरण में जोड़ा जाएगा</p></div>
+<div class="tile">⚡<strong>FRIDAY</strong><small>Daily Work Assistant</small><p class="muted">अगले चरण में जोड़ा जाएगा</p></div>
+<div class="tile">🛡️<strong>JARVIS</strong><small>Smart Device Assistant</small><p class="muted">अगले चरण में जोड़ा जाएगा</p></div>
+<div class="tile">🕶️<strong>VENOM</strong><small>Creative Assistant</small><p class="muted">अगले चरण में जोड़ा जाएगा</p></div>
+<div class="tile">🔱<strong>ULTRON</strong><small>Automation Assistant</small><p class="muted">अगले चरण में जोड़ा जाएगा</p></div>
+</div>
+</section>
+
+<section id="apps" class="section">
+<h1>📱 Apps</h1>
+<p class="sub">आपके उपयोगी ऐप्स के शॉर्टकट। कुछ लिंक आपके फोन में उपलब्ध ऐप या ब्राउज़र में खुलेंगे।</p>
+<div class="grid">
+<div class="tile">🌐<strong>Google</strong><small>वेब पर खोजें</small><p><button class="action" onclick="openLink('https://www.google.com')">Open</button></p></div>
+<div class="tile">▶️<strong>YouTube</strong><small>वीडियो देखें</small><p><button class="action" onclick="openLink('https://www.youtube.com')">Open</button></p></div>
+<div class="tile">✉️<strong>Gmail</strong><small>ईमेल खोलें</small><p><button class="action" onclick="openLink('https://mail.google.com')">Open</button></p></div>
+<div class="tile">💻<strong>GitHub</strong><small>अपने प्रोजेक्ट खोलें</small><p><button class="action" onclick="openLink('https://github.com')">Open</button></p></div>
+</div>
+</section>
+
+<section id="tools" class="section">
+<h1>🧰 Tools</h1>
+<p class="sub">छोटे उपयोगी टूल। आगे और सुविधाएँ जोड़ी जाएँगी।</p>
+<div class="panel">
+<h3>📝 Quick Notes</h3>
+<textarea id="notes" rows="5" placeholder="अपनी जरूरी बातें यहाँ लिखें..."></textarea>
+<div class="toolrow"><button class="action" onclick="saveNotes()">नोट सेव करें</button><span id="noteStatus" class="muted"></span></div>
+</div>
+<div class="panel">
+<h3>🧮 Calculator</h3>
+<input id="calcInput" placeholder="जैसे 250+350 या 1000*5">
+<div class="toolrow"><button class="action" onclick="calculate()">हिसाब करें</button></div>
+<p id="calcResult" class="sub"></p>
+</div>
+</section>
+
+<section id="settings" class="section">
+<h1>⚙️ Settings</h1>
+<div class="panel">
+<h3>Beauty AI Settings</h3>
+<p class="sub">आवाज़, बातचीत और निजी सेटिंग्स।</p>
+<button class="secondary" onclick="toggleVoice()">🔊 आवाज़ चालू / बंद</button>
+</div>
+<div class="panel">
+<h3>Personalization</h3>
+<p class="sub">Beauty की बातचीत और व्यक्तित्व का आधार आपके दिए हुए निर्देश हैं। आगे यहाँ और सेटिंग्स जोड़ी जाएँगी।</p>
+</div>
+<div class="panel">
+<h3>About</h3>
+<p class="sub">Beauty AI Smart Assistant — आपका निजी AI प्रोजेक्ट।</p>
+</div>
+</section>
+
+<footer>BEAUTY AI • Your Smart Assistant ❤️</footer>
+</main>
 </div>
 
 <script>
-const WORKER_URL =
-"https://beautyai.reviewshoptrendytech.workers.dev/";
+const WORKER_URL="https://beautyai.reviewshoptrendytech.workers.dev/";
+const STORAGE_KEY="beauty_ai_chat_v2";
+let history=[];
+let voiceEnabled=true;
+let recognition=null;
 
-const STORAGE_KEY = "beauty_ai_chat_v2";
+const chat=document.getElementById("chat");
+const input=document.getElementById("message");
+const sendButton=document.getElementById("send");
+const statusText=document.getElementById("status");
 
-const chat = document.getElementById("chat");
-const input = document.getElementById("message");
-const statusText = document.getElementById("status");
-const sendButton = document.getElementById("send");
-const micButton = document.getElementById("mic");
-const voiceButton = document.getElementById("voice");
-const clearButton = document.getElementById("clear");
-
-let history = [];
-let voiceEnabled = true;
-let recognition = null;
-
-function saveHistory(){
-  try{
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(history.slice(-24))
-    );
-  }catch(e){}
+function showPage(id){
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("show"));
+ document.getElementById(id).classList.add("show");
+ document.querySelectorAll("nav button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===id);
+ });
+ window.scrollTo(0,0);
 }
 
+document.querySelectorAll("nav button").forEach(b=>{
+ b.addEventListener("click",()=>showPage(b.dataset.page));
+});
+
+function openLink(url){window.open(url,"_blank");}
+
 function addMessage(text,type){
-  const div = document.createElement("div");
-  div.className = "msg " + type;
-  div.textContent = text;
-  chat.appendChild(div);
-  chat.scrollTop = chat.scrollHeight;
+ const div=document.createElement("div");
+ div.className="msg "+type;
+ div.textContent=text;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function saveHistory(){
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(history.slice(-24)));}
+ catch(e){}
 }
 
 function loadHistory(){
-  try{
-    const saved = JSON.parse(
-      localStorage.getItem(STORAGE_KEY) || "[]"
-    );
-
-    if(Array.isArray(saved)){
-      history = saved.filter(item =>
-        item &&
-        (item.role === "user" || item.role === "model") &&
-        Array.isArray(item.parts)
-      ).slice(-24);
-    }
-  }catch(e){
-    history = [];
-  }
-
-  if(history.length){
-    chat.innerHTML = "";
-    history.forEach(item => {
-      const text = item.parts
-        .map(part => part.text || "")
-        .join("");
-
-      if(text){
-        addMessage(
-          text,
-          item.role === "user" ? "user" : "beauty"
-        );
-      }
-    });
-  }
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+  if(Array.isArray(saved))history=saved.slice(-24);
+ }catch(e){history=[];}
+ if(history.length){
+  chat.innerHTML="";
+  history.forEach(item=>{
+   const text=(item.parts||[]).map(p=>p.text||"").join("");
+   if(text)addMessage(text,item.role==="user"?"user":"beauty");
+  });
+ }
 }
 
 function speak(text){
-  if(!voiceEnabled || !("speechSynthesis" in window)){
-    return;
-  }
-
-  speechSynthesis.cancel();
-
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "hi-IN";
-  utterance.rate = 0.88;
-  utterance.pitch = 1.02;
-  utterance.volume = 1;
-
-  const voices = speechSynthesis.getVoices();
-
-  const hindiVoice = voices.find(v =>
-    v.lang && v.lang.toLowerCase() === "hi-in"
-  ) || voices.find(v =>
-    v.lang && v.lang.toLowerCase().startsWith("hi")
-  );
-
-  if(hindiVoice){
-    utterance.voice = hindiVoice;
-  }
-
-  speechSynthesis.speak(utterance);
+ if(!voiceEnabled||!("speechSynthesis" in window))return;
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang="hi-IN";u.rate=.88;u.pitch=1.02;
+ const voices=speechSynthesis.getVoices();
+ const v=voices.find(x=>x.lang.toLowerCase()==="hi-in")||
+ voices.find(x=>x.lang.toLowerCase().startsWith("hi"));
+ if(v)u.voice=v;
+ speechSynthesis.speak(u);
 }
 
 async function sendMessage(){
-  const message = input.value.trim();
-
-  if(!message || sendButton.disabled) return;
-
-  input.value = "";
-  addMessage(message,"user");
-
-  history.push({
-    role:"user",
-    parts:[{text:message}]
+ const message=input.value.trim();
+ if(!message||sendButton.disabled)return;
+ input.value="";
+ addMessage(message,"user");
+ history.push({role:"user",parts:[{text:message}]});
+ sendButton.disabled=true;
+ statusText.textContent="● Beauty जवाब सोच रही है...";
+ try{
+  const response=await fetch(WORKER_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({contents:history.slice(-24)})
   });
-
-  sendButton.disabled = true;
-  statusText.textContent = "Beauty जवाब सोच रही है... ❤️";
-
-  try{
-    const response = await fetch(WORKER_URL,{
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json"
-      },
-      body:JSON.stringify({
-        contents:history.slice(-24)
-      })
-    });
-
-    const data = await response.json();
-
-    if(!response.ok){
-      const message =
-        data.error?.message ||
-        data.error ||
-        "AI से जवाब नहीं मिला";
-
-      throw new Error(message);
-    }
-
-    const reply =
-      data.candidates?.[0]?.content?.parts
-        ?.map(part => part.text || "")
-        .join("")
-        .trim();
-
-    if(!reply){
-      throw new Error("खाली जवाब मिला। दोबारा कोशिश कीजिए।");
-    }
-
-    history.push({
-      role:"model",
-      parts:[{text:reply}]
-    });
-
-    history = history.slice(-24);
-    saveHistory();
-
-    addMessage(reply,"beauty");
-    statusText.textContent = "Beauty आपके साथ है ❤️";
-
-    speak(reply);
-
-  }catch(error){
-    history.pop();
-    saveHistory();
-
-    addMessage(
-      "माफ कीजिए Suraj ji, अभी कनेक्शन में दिक्कत है। " +
-      error.message,
-      "beauty"
-    );
-
-    statusText.textContent = "कनेक्शन जाँचिए";
-  }finally{
-    sendButton.disabled = false;
-    input.focus();
-  }
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error?.message||data.error||"AI जवाब नहीं मिला");
+  const reply=data.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("").trim();
+  if(!reply)throw new Error("खाली जवाब मिला");
+  history.push({role:"model",parts:[{text:reply}]});
+  history=history.slice(-24);
+  saveHistory();
+  addMessage(reply,"beauty");
+  statusText.textContent="● ONLINE";
+  speak(reply);
+ }catch(e){
+  history.pop();saveHistory();
+  addMessage("माफ कीजिए Suraj ji, अभी कनेक्शन में दिक्कत है: "+e.message,"beauty");
+  statusText.textContent="● CONNECTION ERROR";
+ }finally{
+  sendButton.disabled=false;
+  input.focus();
+ }
 }
 
 sendButton.addEventListener("click",sendMessage);
+input.addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage();});
 
-input.addEventListener("keydown",event=>{
-  if(event.key === "Enter"){
-    sendMessage();
-  }
-});
-
-voiceButton.addEventListener("click",()=>{
-  voiceEnabled = !voiceEnabled;
-
-  voiceButton.textContent =
-    voiceEnabled ? "🔊 आवाज़ बंद" : "🔇 आवाज़ चालू";
-
-  if(!voiceEnabled && "speechSynthesis" in window){
-    speechSynthesis.cancel();
-  }
-
-  statusText.textContent =
-    voiceEnabled ? "आवाज़ चालू है ❤️" : "आवाज़ बंद है";
-});
-
-clearButton.addEventListener("click",()=>{
-  if(!confirm("क्या आप पूरी चैट हिस्ट्री साफ़ करना चाहते हैं?")){
-    return;
-  }
-
-  history = [];
-  localStorage.removeItem(STORAGE_KEY);
-
-  if("speechSynthesis" in window){
-    speechSynthesis.cancel();
-  }
-
-  chat.innerHTML =
-    '<div class="msg beauty">अच्छा जी Suraj ji ❤️ अब बताइए, क्या बात है?</div>';
-
-  statusText.textContent = "नई बातचीत शुरू हुई ❤️";
-});
-
-const SpeechRecognition =
-  window.SpeechRecognition ||
-  window.webkitSpeechRecognition;
-
-if(SpeechRecognition){
-  recognition = new SpeechRecognition();
-  recognition.lang = "hi-IN";
-  recognition.interimResults = false;
-  recognition.maxAlternatives = 1;
-
-  recognition.onstart = ()=>{
-    statusText.textContent = "सुन रही हूँ Suraj ji... 🎙️";
-    micButton.textContent = "सुन रही हूँ...";
-  };
-
-  recognition.onresult = event=>{
-    const spoken = event.results[0][0].transcript;
-    input.value = spoken;
-    statusText.textContent = "आपका मैसेज तैयार है";
-  };
-
-  recognition.onerror = ()=>{
-    statusText.textContent =
-      "माइक में दिक्कत है। अनुमति जाँचिए।";
-  };
-
-  recognition.onend = ()=>{
-    micButton.textContent = "🎙️ बोलें";
-  };
-
-  micButton.addEventListener("click",()=>{
-    try{
-      recognition.start();
-    }catch(e){}
-  });
-}else{
-  micButton.addEventListener("click",()=>{
-    statusText.textContent =
-      "इस ब्राउज़र में बोलकर लिखने की सुविधा उपलब्ध नहीं है।";
-  });
+document.getElementById("voice").addEventListener("click",toggleVoice);
+function toggleVoice(){
+ voiceEnabled=!voiceEnabled;
+ if(!voiceEnabled&&"speechSynthesis" in window)speechSynthesis.cancel();
+ document.getElementById("voice").textContent=voiceEnabled?"🔊 आवाज़ बंद":"🔇 आवाज़ चालू";
 }
 
-if("speechSynthesis" in window){
-  speechSynthesis.getVoices();
-  speechSynthesis.onvoiceschanged = ()=>{
-    speechSynthesis.getVoices();
-  };
+document.getElementById("clear").addEventListener("click",()=>{
+ if(!confirm("क्या पूरी चैट हिस्ट्री साफ़ करें?"))return;
+ history=[];localStorage.removeItem(STORAGE_KEY);
+ chat.innerHTML='<div class="msg beauty">अच्छा जी Suraj ji ❤️ अब बताइए, क्या बात है?</div>';
+});
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){
+ recognition=new SR();
+ recognition.lang="hi-IN";
+ recognition.onstart=()=>{statusText.textContent="● सुन रही हूँ...";};
+ recognition.onresult=e=>{input.value=e.results[0][0].transcript;};
+ recognition.onend=()=>{statusText.textContent="● ONLINE";};
+ document.getElementById("mic").addEventListener("click",()=>{
+  try{recognition.start();}catch(e){}
+ });
+}else{
+ document.getElementById("mic").addEventListener("click",()=>{
+  alert("इस ब्राउज़र में Voice Input उपलब्ध नहीं है।");
+ });
+}
+
+function saveNotes(){
+ localStorage.setItem("beauty_quick_notes",document.getElementById("notes").value);
+ document.getElementById("noteStatus").textContent="सेव हो गया ✓";
+}
+document.getElementById("notes").value=localStorage.getItem("beauty_quick_notes")||"";
+
+function calculate(){
+ const value=document.getElementById("calcInput").value.trim();
+ if(!/^[0-9+\-*/().%\s]+$/.test(value)){
+  document.getElementById("calcResult").textContent="कृपया सही गणित लिखें।";
+  return;
+ }
+ try{
+  const result=Function('"use strict";return ('+value+')')();
+  document.getElementById("calcResult").textContent="उत्तर: "+result;
+ }catch(e){
+  document.getElementById("calcResult").textContent="हिसाब समझ नहीं आया।";
+ }
 }
 
 loadHistory();
 </script>
 </body>
-  </html>
-  
+                                                     </html>
+                                                  
