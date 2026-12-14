@@ -4,318 +4,279 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Beauty AI Smart Assistant</title>
+<title>Beauty AI</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101714;color:#f3fff8;font-family:Arial,sans-serif}
-header{height:65px;background:#17251e;border-bottom:1px solid #30473a;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:5}
-.brand{font-size:20px;font-weight:bold;color:#55e6a0}
-#status{font-size:11px;color:#a4c9b3}
-.layout{display:flex;min-height:calc(100dvh - 65px)}
-nav{width:190px;background:#142019;padding:14px 9px;border-right:1px solid #30473a}
-nav button{display:block;width:100%;text-align:left;margin:5px 0;padding:13px 12px;background:transparent;color:#d8e9df;border:0;border-radius:10px;font-size:14px}
-nav button.active,nav button:hover{background:#214a35;color:#65f0a8}
-main{flex:1;min-width:0;padding:18px;max-width:1100px;margin:auto;width:100%}
-h1{font-size:25px;margin:4px 0 8px}
+header{padding:17px;background:#17251e;color:#62e8a4;font-size:21px;font-weight:bold}
+.layout{display:flex;min-height:calc(100dvh - 60px)}
+nav{width:155px;background:#142019;padding:10px}
+nav button{display:block;width:100%;padding:13px 7px;margin:4px 0;text-align:left;background:transparent;color:white;border:0;border-radius:9px}
+nav button.active{background:#245039;color:#70f0ad}
+main{flex:1;min-width:0;padding:16px;max-width:1000px;margin:auto;width:100%}
+.page{display:none}.page.show{display:block}
+h2{margin-top:5px}
 .sub{color:#a8bdb0;font-size:13px;line-height:1.5}
-.panel{background:#192820;border:1px solid #30473a;border-radius:15px;padding:17px;margin:13px 0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tile{background:#1b2c22;border:1px solid #355341;border-radius:13px;padding:17px;min-height:105px}
-.tile strong{display:block;margin:8px 0;color:#6aeda9}
-.tile small{color:#a8bdb0;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile,.panel{background:#1b2c22;border:1px solid #355341;border-radius:13px;padding:15px;margin:10px 0}
+.tile{cursor:pointer}
+.tile strong{display:block;color:#6aeda9;margin:8px 0}
+.tile small{color:#b5c9bb}
 button{cursor:pointer}
-.action{background:#16845b;color:white;border:0;padding:11px 15px;border-radius:10px;font-size:14px}
-.secondary{background:#294536;color:#dffff0;border:1px solid #456d53;padding:10px 13px;border-radius:10px}
-#chat{height:calc(100dvh - 285px);min-height:260px;overflow-y:auto;padding:10px;background:#111b15;border-radius:12px}
-.msg{padding:12px 14px;margin:9px 0;border-radius:15px;max-width:88%;white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere}
+.action{background:#16845b;color:white;border:0;border-radius:10px;padding:11px 14px}
+.secondary{background:#294536;color:white;border:1px solid #456d53;border-radius:10px;padding:10px}
+#chat{height:calc(100dvh - 280px);min-height:250px;overflow:auto;background:#111b15;padding:10px;border-radius:12px}
+.msg{padding:12px;margin:9px 0;border-radius:14px;max-width:88%;white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere}
 .user{background:#205c3d;margin-left:auto}
-.beauty{background:#26372c;margin-right:auto}
+.ai{background:#26372c;margin-right:auto}
 #controls{display:flex;gap:7px;margin-top:10px}
-input,textarea{width:100%;min-width:0;padding:13px;background:#101a14;color:white;border:1px solid #45604e;border-radius:10px;font-size:15px}
+input,textarea{min-width:0;width:100%;padding:12px;background:#101a14;color:white;border:1px solid #45604e;border-radius:10px;font-size:15px}
 #message{flex:1}
-.toolrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.section{display:none}
-.section.show{display:block}
-.muted{color:#a8bdb0;font-size:12px}
-footer{color:#84988a;font-size:11px;text-align:center;padding:16px}
-@media(max-width:650px){
+.tools{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+@media(max-width:600px){
 .layout{display:block;padding-bottom:65px}
-nav{position:fixed;bottom:0;left:0;right:0;width:100%;height:61px;z-index:10;display:flex;overflow-x:auto;padding:5px;background:#17251e;border-top:1px solid #30473a}
-nav button{flex:1;min-width:65px;text-align:center;padding:9px 5px;font-size:11px;margin:0}
-main{padding:14px}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.tile{padding:12px}
+nav{position:fixed;bottom:0;left:0;right:0;width:100%;height:60px;display:flex;overflow:auto;z-index:5;padding:4px;background:#17251e}
+nav button{min-width:60px;text-align:center;font-size:11px;padding:8px 3px}
+main{padding:13px}
 }
 </style>
 </head>
 <body>
-
-<header>
-<div class="brand">❤️ BEAUTY AI</div>
-<div id="status">● ONLINE</div>
-</header>
-
+<header>❤️ BEAUTY AI <span style="float:right;font-size:11px;color:#a9c9b4">● ONLINE</span></header>
 <div class="layout">
 <nav>
 <button class="active" data-page="home">🏠 Home</button>
-<button data-page="chatpage">💬 Beauty Chat</button>
-<button data-page="agents">🤖 AI Agents</button>
+<button data-page="agents">🤖 Agents</button>
+<button data-page="chatpage">💬 Chat</button>
 <button data-page="apps">📱 Apps</button>
 <button data-page="tools">🧰 Tools</button>
 <button data-page="settings">⚙️ Settings</button>
 </nav>
-
 <main>
 
-<section id="home" class="section show">
-<h1>Welcome, Suraj ji ❤️</h1>
-<p class="sub">आपके अपने Smart AI Assistant में आपका स्वागत है।</p>
+<section id="home" class="page show">
+<h2>Welcome, Suraj ji ❤️</h2>
+<p class="sub">आपका Smart AI Assistant</p>
 <div class="panel">
 <h2>❤️ Beauty AI</h2>
-<p class="sub">आपकी AI साथी। बात कीजिए, सवाल पूछिए और अपने काम में मदद लीजिए।</p>
-<button class="action" onclick="showPage('chatpage')">Beauty से बात करें</button>
+<p class="sub">आपकी अपनी AI साथी</p>
+<button class="action" onclick="openAgent('beauty')">Beauty से बात करें</button>
 </div>
-<h3>आपका Smart Dashboard</h3>
+<h3>AI Assistant</h3>
 <div class="grid">
-<div class="tile" onclick="showPage('chatpage')">💬<strong>Beauty Chat</strong><small>AI से बातचीत करें</small></div>
-<div class="tile" onclick="showPage('agents')">🤖<strong>AI Agents</strong><small>अलग-अलग AI सहायक</small></div>
-<div class="tile" onclick="showPage('apps')">📱<strong>Apps</strong><small>ऐप्स और सेवाएँ</small></div>
-<div class="tile" onclick="showPage('tools')">🧰<strong>Tools</strong><small>काम के उपयोगी टूल</small></div>
+<div class="tile" onclick="showPage('agents')">🤖<strong>AI Agents</strong><small>अपने AI सहायक चुनें</small></div>
+<div class="tile" onclick="showPage('apps')">📱<strong>Apps</strong><small>उपयोगी ऐप्स खोलें</small></div>
+<div class="tile" onclick="showPage('tools')">🧰<strong>Tools</strong><small>Notes और Calculator</small></div>
+<div class="tile" onclick="showPage('settings')">⚙️<strong>Settings</strong><small>सेटिंग्स</small></div>
 </div>
 </section>
 
-<section id="chatpage" class="section">
-<h1>❤️ Beauty Chat</h1>
-<p class="sub">Beauty से हिंदी और भोजपुरी में बात कीजिए।</p>
-<div id="chat">
-<div class="msg beauty">प्रणाम Suraj ji ❤️ कैसे हैं आप? खाना खा लिए?</div>
+<section id="agents" class="page">
+<h2>🤖 AI Agents</h2>
+<p class="sub">अपना AI Assistant चुनिए।</p>
+<div class="grid">
+<div class="tile" onclick="openAgent('beauty')">❤️<strong>BEAUTY</strong><small>Personal Companion • चालू</small></div>
+<div class="tile" onclick="openAgent('maya')">🧠<strong>MAYA</strong><small>General AI Assistant • चालू</small></div>
+<div class="tile">⚡<strong>FRIDAY</strong><small>आगे जोड़ा जाएगा</small></div>
+<div class="tile">🛡️<strong>JARVIS</strong><small>आगे जोड़ा जाएगा</small></div>
+<div class="tile">🕶️<strong>VENOM</strong><small>आगे जोड़ा जाएगा</small></div>
+<div class="tile">🔱<strong>ULTRON</strong><small>आगे जोड़ा जाएगा</small></div>
 </div>
+</section>
+
+<section id="chatpage" class="page">
+<h2 id="agentTitle">❤️ Beauty Chat</h2>
+<p class="sub" id="agentSubtitle">आपकी अपनी AI साथी</p>
+<div id="chat"></div>
 <div id="controls">
-<input id="message" placeholder="Beauty से बात कीजिए..." autocomplete="off">
+<input id="message" placeholder="अपना मैसेज लिखिए..." autocomplete="off">
 <button class="action" id="send">भेजें</button>
 </div>
-<div class="toolrow">
+<div class="tools">
 <button class="secondary" id="mic">🎙️ बोलें</button>
 <button class="secondary" id="voice">🔊 आवाज़ बंद</button>
-<button class="secondary" id="clear">🗑️ चैट साफ़</button>
+<button class="secondary" onclick="clearChat()">🗑️ चैट साफ़</button>
 </div>
+<p class="sub" id="status">तैयार ❤️</p>
 </section>
 
-<section id="agents" class="section">
-<h1>🤖 AI Agents</h1>
-<p class="sub">यहाँ अलग-अलग काम के लिए AI Agents का Dashboard तैयार किया जा रहा है।</p>
+<section id="apps" class="page">
+<h2>📱 Apps</h2>
 <div class="grid">
-<div class="tile">❤️<strong>BEAUTY</strong><small>Personal AI Companion</small><p><span class="muted">मुख्य चैट उपलब्ध</span></p><button class="action" onclick="showPage('chatpage')">Open Chat</button></div>
-<div class="tile">🧠<strong>MAYA</strong><small>General AI Assistant</small><p class="muted">अगले चरण में जोड़ा जाएगा</p></div>
-<div class="tile">⚡<strong>FRIDAY</strong><small>Daily Work Assistant</small><p class="muted">अगले चरण में जोड़ा जाएगा</p></div>
-<div class="tile">🛡️<strong>JARVIS</strong><small>Smart Device Assistant</small><p class="muted">अगले चरण में जोड़ा जाएगा</p></div>
-<div class="tile">🕶️<strong>VENOM</strong><small>Creative Assistant</small><p class="muted">अगले चरण में जोड़ा जाएगा</p></div>
-<div class="tile">🔱<strong>ULTRON</strong><small>Automation Assistant</small><p class="muted">अगले चरण में जोड़ा जाएगा</p></div>
+<div class="tile">🌐<strong>Google</strong><button class="action" onclick="openLink('https://google.com')">Open</button></div>
+<div class="tile">▶️<strong>YouTube</strong><button class="action" onclick="openLink('https://youtube.com')">Open</button></div>
+<div class="tile">✉️<strong>Gmail</strong><button class="action" onclick="openLink('https://mail.google.com')">Open</button></div>
+<div class="tile">💻<strong>GitHub</strong><button class="action" onclick="openLink('https://github.com')">Open</button></div>
 </div>
 </section>
 
-<section id="apps" class="section">
-<h1>📱 Apps</h1>
-<p class="sub">आपके उपयोगी ऐप्स के शॉर्टकट। कुछ लिंक आपके फोन में उपलब्ध ऐप या ब्राउज़र में खुलेंगे।</p>
-<div class="grid">
-<div class="tile">🌐<strong>Google</strong><small>वेब पर खोजें</small><p><button class="action" onclick="openLink('https://www.google.com')">Open</button></p></div>
-<div class="tile">▶️<strong>YouTube</strong><small>वीडियो देखें</small><p><button class="action" onclick="openLink('https://www.youtube.com')">Open</button></p></div>
-<div class="tile">✉️<strong>Gmail</strong><small>ईमेल खोलें</small><p><button class="action" onclick="openLink('https://mail.google.com')">Open</button></p></div>
-<div class="tile">💻<strong>GitHub</strong><small>अपने प्रोजेक्ट खोलें</small><p><button class="action" onclick="openLink('https://github.com')">Open</button></p></div>
-</div>
-</section>
-
-<section id="tools" class="section">
-<h1>🧰 Tools</h1>
-<p class="sub">छोटे उपयोगी टूल। आगे और सुविधाएँ जोड़ी जाएँगी।</p>
+<section id="tools" class="page">
+<h2>🧰 Tools</h2>
 <div class="panel">
 <h3>📝 Quick Notes</h3>
-<textarea id="notes" rows="5" placeholder="अपनी जरूरी बातें यहाँ लिखें..."></textarea>
-<div class="toolrow"><button class="action" onclick="saveNotes()">नोट सेव करें</button><span id="noteStatus" class="muted"></span></div>
+<textarea id="notes" rows="5" placeholder="अपनी बातें लिखिए"></textarea>
+<button class="action" onclick="saveNotes()">नोट सेव करें</button>
 </div>
 <div class="panel">
 <h3>🧮 Calculator</h3>
-<input id="calcInput" placeholder="जैसे 250+350 या 1000*5">
-<div class="toolrow"><button class="action" onclick="calculate()">हिसाब करें</button></div>
-<p id="calcResult" class="sub"></p>
+<input id="calcInput" placeholder="जैसे 250+350">
+<button class="action" onclick="calculate()">हिसाब करें</button>
+<p id="calcResult"></p>
 </div>
 </section>
 
-<section id="settings" class="section">
-<h1>⚙️ Settings</h1>
+<section id="settings" class="page">
+<h2>⚙️ Settings</h2>
 <div class="panel">
-<h3>Beauty AI Settings</h3>
-<p class="sub">आवाज़, बातचीत और निजी सेटिंग्स।</p>
-<button class="secondary" onclick="toggleVoice()">🔊 आवाज़ चालू / बंद</button>
+<h3>Voice</h3>
+<button class="secondary" onclick="toggleVoice()">आवाज़ चालू / बंद</button>
 </div>
 <div class="panel">
 <h3>Personalization</h3>
-<p class="sub">Beauty की बातचीत और व्यक्तित्व का आधार आपके दिए हुए निर्देश हैं। आगे यहाँ और सेटिंग्स जोड़ी जाएँगी।</p>
+<p class="sub">Beauty और MAYA के व्यक्तित्व उनके अलग-अलग निर्देशों से नियंत्रित होते हैं।</p>
 </div>
 <div class="panel">
 <h3>About</h3>
-<p class="sub">Beauty AI Smart Assistant — आपका निजी AI प्रोजेक्ट।</p>
+<p class="sub">Beauty AI Smart Assistant</p>
 </div>
 </section>
-
-<footer>BEAUTY AI • Your Smart Assistant ❤️</footer>
 </main>
 </div>
 
 <script>
 const WORKER_URL="https://beautyai.reviewshoptrendytech.workers.dev/";
-const STORAGE_KEY="beauty_ai_chat_v2";
-let history=[];
+let agent="beauty";
+let histories={beauty:[],maya:[]};
 let voiceEnabled=true;
-let recognition=null;
-
 const chat=document.getElementById("chat");
 const input=document.getElementById("message");
-const sendButton=document.getElementById("send");
-const statusText=document.getElementById("status");
+const status=document.getElementById("status");
 
 function showPage(id){
- document.querySelectorAll(".section").forEach(s=>s.classList.remove("show"));
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("show"));
  document.getElementById(id).classList.add("show");
- document.querySelectorAll("nav button").forEach(b=>{
-  b.classList.toggle("active",b.dataset.page===id);
- });
- window.scrollTo(0,0);
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+
+function openAgent(name){
+ agent=name;
+ showPage("chatpage");
+ document.getElementById("agentTitle").textContent=name==="beauty"?"❤️ Beauty Chat":"🧠 MAYA Assistant";
+ document.getElementById("agentSubtitle").textContent=name==="beauty"?"आपकी अपनी AI साथी":"आपकी Smart General AI Assistant";
+ input.placeholder=name==="beauty"?"Beauty से बात कीजिए...":"MAYA से सवाल पूछिए...";
+ renderChat();
 }
 
-document.querySelectorAll("nav button").forEach(b=>{
- b.addEventListener("click",()=>showPage(b.dataset.page));
-});
-
-function openLink(url){window.open(url,"_blank");}
+function renderChat(){
+ chat.innerHTML="";
+ const list=histories[agent];
+ if(!list.length){
+  addMessage(agent==="beauty"?"प्रणाम Suraj ji ❤️ कैसे हैं आप? खाना खा लिए?":"नमस्ते Suraj ji! मैं MAYA हूँ। बताइए, आज मैं आपकी क्या मदद करूँ?","ai");
+  return;
+ }
+ list.forEach(m=>addMessage(m.parts[0].text,m.role==="user"?"user":"ai"));
+}
 
 function addMessage(text,type){
- const div=document.createElement("div");
- div.className="msg "+type;
- div.textContent=text;
- chat.appendChild(div);
+ const d=document.createElement("div");
+ d.className="msg "+type;
+ d.textContent=text;
+ chat.appendChild(d);
  chat.scrollTop=chat.scrollHeight;
 }
 
-function saveHistory(){
- try{localStorage.setItem(STORAGE_KEY,JSON.stringify(history.slice(-24)));}
- catch(e){}
-}
-
 function loadHistory(){
- try{
-  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
-  if(Array.isArray(saved))history=saved.slice(-24);
- }catch(e){history=[];}
- if(history.length){
-  chat.innerHTML="";
-  history.forEach(item=>{
-   const text=(item.parts||[]).map(p=>p.text||"").join("");
-   if(text)addMessage(text,item.role==="user"?"user":"beauty");
-  });
+ for(const name of ["beauty","maya"]){
+  try{
+   histories[name]=JSON.parse(localStorage.getItem("history_"+name)||"[]");
+   if(!Array.isArray(histories[name]))histories[name]=[];
+  }catch(e){histories[name]=[];}
  }
 }
 
-function speak(text){
- if(!voiceEnabled||!("speechSynthesis" in window))return;
- speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(text);
- u.lang="hi-IN";u.rate=.88;u.pitch=1.02;
- const voices=speechSynthesis.getVoices();
- const v=voices.find(x=>x.lang.toLowerCase()==="hi-in")||
- voices.find(x=>x.lang.toLowerCase().startsWith("hi"));
- if(v)u.voice=v;
- speechSynthesis.speak(u);
+function saveHistory(){
+ localStorage.setItem("history_"+agent,JSON.stringify(histories[agent].slice(-24)));
 }
 
 async function sendMessage(){
  const message=input.value.trim();
- if(!message||sendButton.disabled)return;
+ if(!message)return;
  input.value="";
  addMessage(message,"user");
- history.push({role:"user",parts:[{text:message}]});
- sendButton.disabled=true;
- statusText.textContent="● Beauty जवाब सोच रही है...";
+ histories[agent].push({role:"user",parts:[{text:message}]});
+ saveHistory();
+ document.getElementById("send").disabled=true;
+ status.textContent=agent.toUpperCase()+" जवाब सोच रहा है...";
  try{
   const response=await fetch(WORKER_URL,{
    method:"POST",
    headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({contents:history.slice(-24)})
+   body:JSON.stringify({agent:agent,contents:histories[agent].slice(-24)})
   });
   const data=await response.json();
   if(!response.ok)throw new Error(data.error?.message||data.error||"AI जवाब नहीं मिला");
   const reply=data.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("").trim();
   if(!reply)throw new Error("खाली जवाब मिला");
-  history.push({role:"model",parts:[{text:reply}]});
-  history=history.slice(-24);
+  histories[agent].push({role:"model",parts:[{text:reply}]});
+  histories[agent]=histories[agent].slice(-24);
   saveHistory();
-  addMessage(reply,"beauty");
-  statusText.textContent="● ONLINE";
+  addMessage(reply,"ai");
+  status.textContent="ऑनलाइन ❤️";
   speak(reply);
  }catch(e){
-  history.pop();saveHistory();
-  addMessage("माफ कीजिए Suraj ji, अभी कनेक्शन में दिक्कत है: "+e.message,"beauty");
-  statusText.textContent="● CONNECTION ERROR";
+  histories[agent].pop();
+  saveHistory();
+  addMessage("कनेक्शन में दिक्कत: "+e.message,"ai");
+  status.textContent="कनेक्शन जाँचिए";
  }finally{
-  sendButton.disabled=false;
-  input.focus();
+  document.getElementById("send").disabled=false;
  }
 }
-
-sendButton.addEventListener("click",sendMessage);
+document.getElementById("send").onclick=sendMessage;
 input.addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage();});
 
-document.getElementById("voice").addEventListener("click",toggleVoice);
+function speak(text){
+ if(!voiceEnabled||!("speechSynthesis" in window))return;
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang="hi-IN";u.rate=.9;
+ speechSynthesis.speak(u);
+}
 function toggleVoice(){
  voiceEnabled=!voiceEnabled;
  if(!voiceEnabled&&"speechSynthesis" in window)speechSynthesis.cancel();
  document.getElementById("voice").textContent=voiceEnabled?"🔊 आवाज़ बंद":"🔇 आवाज़ चालू";
 }
-
-document.getElementById("clear").addEventListener("click",()=>{
- if(!confirm("क्या पूरी चैट हिस्ट्री साफ़ करें?"))return;
- history=[];localStorage.removeItem(STORAGE_KEY);
- chat.innerHTML='<div class="msg beauty">अच्छा जी Suraj ji ❤️ अब बताइए, क्या बात है?</div>';
-});
-
+function clearChat(){
+ if(!confirm("इस AI की बातचीत साफ़ करें?"))return;
+ histories[agent]=[];
+ saveHistory();
+ renderChat();
+}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SR){
- recognition=new SR();
- recognition.lang="hi-IN";
- recognition.onstart=()=>{statusText.textContent="● सुन रही हूँ...";};
- recognition.onresult=e=>{input.value=e.results[0][0].transcript;};
- recognition.onend=()=>{statusText.textContent="● ONLINE";};
- document.getElementById("mic").addEventListener("click",()=>{
-  try{recognition.start();}catch(e){}
- });
+ const rec=new SR();rec.lang="hi-IN";
+ document.getElementById("mic").onclick=()=>{try{rec.start();}catch(e){}};
+ rec.onresult=e=>input.value=e.results[0][0].transcript;
 }else{
- document.getElementById("mic").addEventListener("click",()=>{
-  alert("इस ब्राउज़र में Voice Input उपलब्ध नहीं है।");
- });
+ document.getElementById("mic").onclick=()=>alert("इस ब्राउज़र में Voice Input उपलब्ध नहीं है।");
 }
-
+function openLink(url){window.open(url,"_blank");}
 function saveNotes(){
- localStorage.setItem("beauty_quick_notes",document.getElementById("notes").value);
- document.getElementById("noteStatus").textContent="सेव हो गया ✓";
+ localStorage.setItem("beauty_notes",document.getElementById("notes").value);
+ alert("नोट सेव हो गया");
 }
-document.getElementById("notes").value=localStorage.getItem("beauty_quick_notes")||"";
-
+document.getElementById("notes").value=localStorage.getItem("beauty_notes")||"";
 function calculate(){
- const value=document.getElementById("calcInput").value.trim();
- if(!/^[0-9+\-*/().%\s]+$/.test(value)){
-  document.getElementById("calcResult").textContent="कृपया सही गणित लिखें।";
-  return;
- }
- try{
-  const result=Function('"use strict";return ('+value+')')();
-  document.getElementById("calcResult").textContent="उत्तर: "+result;
- }catch(e){
-  document.getElementById("calcResult").textContent="हिसाब समझ नहीं आया।";
- }
+ const s=document.getElementById("calcInput").value.trim();
+ if(!/^[0-9+\-*/().%\s]+$/.test(s)){document.getElementById("calcResult").textContent="सही गणित लिखें";return;}
+ try{document.getElementById("calcResult").textContent="उत्तर: "+Function('"use strict";return ('+s+')')();}
+ catch(e){document.getElementById("calcResult").textContent="गलत हिसाब";}
 }
-
 loadHistory();
+openAgent("beauty");
 </script>
 </body>
-                                                     </html>
-                                                  
+                                                                                                              </html>
+                                                                                                              
