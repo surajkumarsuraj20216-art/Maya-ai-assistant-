@@ -4,109 +4,127 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Beauty AI</title>
+<title>BEAUTY AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101714;color:#f3fff8;font-family:Arial,sans-serif}
-header{padding:17px;background:#17251e;color:#62e8a4;font-size:21px;font-weight:bold}
-.layout{display:flex;min-height:calc(100dvh - 60px)}
-nav{width:155px;background:#142019;padding:10px}
-nav button{display:block;width:100%;padding:13px 7px;margin:4px 0;text-align:left;background:transparent;color:white;border:0;border-radius:9px}
-nav button.active{background:#245039;color:#70f0ad}
-main{flex:1;min-width:0;padding:16px;max-width:1000px;margin:auto;width:100%}
+body{margin:0;background:#0d1511;color:#effff4;font-family:Arial}
+header{padding:16px;background:#14251b;color:#70efad;font-size:21px;font-weight:bold}
+.layout{display:flex;min-height:calc(100vh - 55px)}
+nav{width:145px;background:#122018;padding:8px}
+nav button{display:block;width:100%;padding:12px 5px;margin:4px 0;background:transparent;color:white;border:0;text-align:left;border-radius:9px}
+nav button.active{background:#24563a;color:#7cf3b4}
+main{flex:1;min-width:0;max-width:950px;margin:auto;padding:15px}
 .page{display:none}.page.show{display:block}
-h2{margin-top:5px}
-.sub{color:#a8bdb0;font-size:13px;line-height:1.5}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tile,.panel{background:#1b2c22;border:1px solid #355341;border-radius:13px;padding:15px;margin:10px 0}
-.tile{cursor:pointer}
-.tile strong{display:block;color:#6aeda9;margin:8px 0}
-.tile small{color:#b5c9bb}
-button{cursor:pointer}
-.action{background:#16845b;color:white;border:0;border-radius:10px;padding:11px 14px}
-.secondary{background:#294536;color:white;border:1px solid #456d53;border-radius:10px;padding:10px}
-#chat{height:calc(100dvh - 280px);min-height:250px;overflow:auto;background:#111b15;padding:10px;border-radius:12px}
-.msg{padding:12px;margin:9px 0;border-radius:14px;max-width:88%;white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere}
-.user{background:#205c3d;margin-left:auto}
-.ai{background:#26372c;margin-right:auto}
-#controls{display:flex;gap:7px;margin-top:10px}
+.panel,.tile{background:#192b20;border:1px solid #355341;border-radius:14px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tile{cursor:pointer}.tile strong{display:block;color:#76efad;margin:7px 0}
+.sub{color:#a9c1b1;font-size:13px;line-height:1.5}
+.btn{background:#16845b;color:white;border:0;border-radius:10px;padding:11px;cursor:pointer}
+.alt{background:#294536;color:white;border:1px solid #456d53;border-radius:10px;padding:10px}
+.project{background:#17271e;border:1px solid #34523e;border-radius:13px;padding:13px;margin:9px 0}
+.project p{font-size:13px;color:#c3d4c8;line-height:1.5}
+#chat{height:calc(100vh - 280px);min-height:250px;overflow:auto;background:#101b14;padding:10px;border-radius:12px}
+.msg{padding:11px;margin:8px 0;border-radius:14px;max-width:90%;white-space:pre-wrap;line-height:1.45;overflow-wrap:anywhere}
+.user{background:#205c3d;margin-left:auto}.ai{background:#26372c}
+#controls{display:flex;gap:7px;margin-top:9px}
 input,textarea{min-width:0;width:100%;padding:12px;background:#101a14;color:white;border:1px solid #45604e;border-radius:10px;font-size:15px}
 #message{flex:1}
 .tools{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
 @media(max-width:600px){
 .layout{display:block;padding-bottom:65px}
 nav{position:fixed;bottom:0;left:0;right:0;width:100%;height:60px;display:flex;overflow:auto;z-index:5;padding:4px;background:#17251e}
-nav button{min-width:60px;text-align:center;font-size:11px;padding:8px 3px}
-main{padding:13px}
+nav button{min-width:58px;text-align:center;font-size:10px;padding:7px 3px}
+main{padding:12px}
 }
 </style>
 </head>
 <body>
-<header>❤️ BEAUTY AI <span style="float:right;font-size:11px;color:#a9c9b4">● ONLINE</span></header>
+<header>❤️ BEAUTY AI <span style="float:right;font-size:11px">● ONLINE</span></header>
 <div class="layout">
 <nav>
 <button class="active" data-page="home">🏠 Home</button>
+<button data-page="projects">📋 काम</button>
 <button data-page="agents">🤖 Agents</button>
 <button data-page="chatpage">💬 Chat</button>
 <button data-page="apps">📱 Apps</button>
 <button data-page="tools">🧰 Tools</button>
-<button data-page="settings">⚙️ Settings</button>
+<button data-page="settings">⚙️ सेटिंग</button>
 </nav>
 <main>
-
 <section id="home" class="page show">
-<h2>Welcome, Suraj ji ❤️</h2>
-<p class="sub">आपका Smart AI Assistant</p>
+<h2>नमस्ते Suraj ji ❤️</h2>
+<p class="sub">आपका Personal AI और Project Manager</p>
 <div class="panel">
-<h2>❤️ Beauty AI</h2>
-<p class="sub">आपकी अपनी AI साथी</p>
-<button class="action" onclick="openAgent('beauty')">Beauty से बात करें</button>
+<h2>Sir, आपका काम कहाँ तक पहुँचा?</h2>
+<p class="sub">आपके सभी प्रोजेक्ट की रिपोर्ट एक जगह।</p>
+<button class="btn" onclick="speakReport()">🔊 आज की रिपोर्ट सुनें</button>
+<button class="alt" onclick="askFriday()">⚡ FRIDAY से अगला काम पूछें</button>
 </div>
-<h3>AI Assistant</h3>
 <div class="grid">
-<div class="tile" onclick="showPage('agents')">🤖<strong>AI Agents</strong><small>अपने AI सहायक चुनें</small></div>
-<div class="tile" onclick="showPage('apps')">📱<strong>Apps</strong><small>उपयोगी ऐप्स खोलें</small></div>
+<div class="tile" onclick="showPage('projects')">📋<strong>Project Dashboard</strong><small>पूरे और बाकी काम</small></div>
+<div class="tile" onclick="openAgent('beauty')">❤️<strong>BEAUTY</strong><small>आपकी साथी</small></div>
+<div class="tile" onclick="openAgent('friday')">⚡<strong>FRIDAY</strong><small>काम का मैनेजर</small></div>
 <div class="tile" onclick="showPage('tools')">🧰<strong>Tools</strong><small>Notes और Calculator</small></div>
-<div class="tile" onclick="showPage('settings')">⚙️<strong>Settings</strong><small>सेटिंग्स</small></div>
+</div>
+</section>
+
+<section id="projects" class="page">
+<h2>📋 आपके सभी प्रोजेक्ट</h2>
+<div class="project">
+<h3>❤️ BEAUTY AI</h3>
+<b>वेबसाइट लाइव</b>
+<p>Gemini और Cloudflare Worker से चैट चल रही है। जवाब की गति, स्थायी मेमोरी और पसंद की आवाज़ पर काम बाकी है।</p>
+</div>
+<div class="project">
+<h3>🚚 ZUP – ZARVÉN QUICK</h3>
+<b>COD ऑर्डर टेस्ट हुआ</b>
+<p>Supabase database और ग्राहक ऑर्डर सिस्टम का टेस्ट हुआ था। Delivery Partner सिस्टम की जाँच और आगे का लॉन्च काम बाकी है।</p>
+</div>
+<div class="project">
+<h3>🛍️ ZARVÉN CLOTHING</h3>
+<b>Showroom प्लान तय</b>
+<p>15×20 फीट Steel/Tin showroom का प्लान और ₹5 लाख निर्माण सीमा तय है। निर्माण, stock, suppliers और branding का काम बाकी है।</p>
+</div>
+<div class="panel">
+<h3>आज की प्रगति लिखें</h3>
+<textarea id="progress" rows="3" placeholder="आज कौन-सा काम पूरा हुआ?"></textarea>
+<button class="btn" onclick="saveProgress()">प्रगति सेव करें</button>
+<p id="progressStatus" class="sub"></p>
 </div>
 </section>
 
 <section id="agents" class="page">
 <h2>🤖 AI Agents</h2>
-<p class="sub">अपना AI Assistant चुनिए।</p>
 <div class="grid">
-<div class="tile" onclick="openAgent('beauty')">❤️<strong>BEAUTY</strong><small>Personal Companion • चालू</small></div>
-<div class="tile" onclick="openAgent('maya')">🧠<strong>MAYA</strong><small>General AI Assistant • चालू</small></div>
-<div class="tile" onclick="openAgent('friday')">⚡<strong>FRIDAY</strong><small>Daily Work Assistant • चालू</small></div>
-<div class="tile">🛡️<strong>JARVIS</strong><small>आगे जोड़ा जाएगा</small></div>
-<div class="tile">🕶️<strong>VENOM</strong><small>आगे जोड़ा जाएगा</small></div>
-<div class="tile">🔱<strong>ULTRON</strong><small>आगे जोड़ा जाएगा</small></div>
+<div class="tile" onclick="openAgent('beauty')">❤️<strong>BEAUTY</strong><small>Personal Companion</small></div>
+<div class="tile" onclick="openAgent('maya')">🧠<strong>MAYA</strong><small>General AI</small></div>
+<div class="tile" onclick="openAgent('friday')">⚡<strong>FRIDAY</strong><small>Project Manager</small></div>
 </div>
 </section>
 
 <section id="chatpage" class="page">
-<h2 id="agentTitle">❤️ Beauty Chat</h2>
-<p class="sub" id="agentSubtitle">आपकी अपनी AI साथी</p>
+<h2 id="agentTitle">❤️ BEAUTY</h2>
+<p id="agentSubtitle" class="sub">आपकी अपनी AI साथी</p>
 <div id="chat"></div>
 <div id="controls">
 <input id="message" placeholder="अपना मैसेज लिखिए..." autocomplete="off">
-<button class="action" id="send">भेजें</button>
+<button class="btn" id="send">भेजें</button>
 </div>
 <div class="tools">
-<button class="secondary" id="mic">🎙️ बोलें</button>
-<button class="secondary" id="voice">🔊 आवाज़ बंद</button>
-<button class="secondary" onclick="clearChat()">🗑️ चैट साफ़</button>
+<button class="alt" id="mic">🎙️ बोलें</button>
+<button class="alt" id="voice">🔊 आवाज़ बंद</button>
+<button class="alt" onclick="clearChat()">🗑️ चैट साफ़</button>
 </div>
-<p class="sub" id="status">तैयार ❤️</p>
+<p id="status" class="sub">तैयार ❤️</p>
 </section>
 
 <section id="apps" class="page">
 <h2>📱 Apps</h2>
 <div class="grid">
-<div class="tile">🌐<strong>Google</strong><button class="action" onclick="openLink('https://google.com')">Open</button></div>
-<div class="tile">▶️<strong>YouTube</strong><button class="action" onclick="openLink('https://youtube.com')">Open</button></div>
-<div class="tile">✉️<strong>Gmail</strong><button class="action" onclick="openLink('https://mail.google.com')">Open</button></div>
-<div class="tile">💻<strong>GitHub</strong><button class="action" onclick="openLink('https://github.com')">Open</button></div>
+<div class="tile">🌐<strong>Google</strong><button class="btn" onclick="openLink('https://google.com')">Open</button></div>
+<div class="tile">▶️<strong>YouTube</strong><button class="btn" onclick="openLink('https://youtube.com')">Open</button></div>
+<div class="tile">✉️<strong>Gmail</strong><button class="btn" onclick="openLink('https://mail.google.com')">Open</button></div>
+<div class="tile">💻<strong>GitHub</strong><button class="btn" onclick="openLink('https://github.com')">Open</button></div>
 </div>
 </section>
 
@@ -115,12 +133,12 @@ main{padding:13px}
 <div class="panel">
 <h3>📝 Quick Notes</h3>
 <textarea id="notes" rows="5" placeholder="अपनी बातें लिखिए"></textarea>
-<button class="action" onclick="saveNotes()">नोट सेव करें</button>
+<button class="btn" onclick="saveNotes()">नोट सेव करें</button>
 </div>
 <div class="panel">
 <h3>🧮 Calculator</h3>
 <input id="calcInput" placeholder="जैसे 250+350">
-<button class="action" onclick="calculate()">हिसाब करें</button>
+<button class="btn" onclick="calculate()">हिसाब करें</button>
 <p id="calcResult"></p>
 </div>
 </section>
@@ -129,15 +147,12 @@ main{padding:13px}
 <h2>⚙️ Settings</h2>
 <div class="panel">
 <h3>Voice</h3>
-<button class="secondary" onclick="toggleVoice()">आवाज़ चालू / बंद</button>
+<button class="alt" onclick="toggleVoice()">आवाज़ चालू / बंद</button>
+<p class="sub">आवाज़ आपके Android में उपलब्ध Hindi voice पर निर्भर है।</p>
 </div>
 <div class="panel">
-<h3>Personalization</h3>
-<p class="sub">BEAUTY, MAYA और FRIDAY के अलग-अलग निर्देश हैं।</p>
-</div>
-<div class="panel">
-<h3>About</h3>
-<p class="sub">Beauty AI Smart Assistant</p>
+<h3>जानकारी</h3>
+<p class="sub">मोबाइल पर खुद से फोन कॉल करने की सुविधा अभी नहीं है। वेबसाइट खुली होने पर रिपोर्ट सुन सकते हैं।</p>
 </div>
 </section>
 </main>
@@ -145,9 +160,8 @@ main{padding:13px}
 
 <script>
 const WORKER_URL="https://beautyai.reviewshoptrendytech.workers.dev/";
-let agent="beauty";
+let agent="beauty",voiceEnabled=true;
 let histories={beauty:[],maya:[],friday:[]};
-let voiceEnabled=true;
 const chat=document.getElementById("chat");
 const input=document.getElementById("message");
 const status=document.getElementById("status");
@@ -159,144 +173,116 @@ function showPage(id){
 }
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 
-function agentInfo(name){
+function openAgent(n){
+ agent=n;
  const info={
-  beauty:{title:"❤️ Beauty Chat",subtitle:"आपकी अपनी AI साथी",placeholder:"Beauty से बात कीजिए..."},
-  maya:{title:"🧠 MAYA Assistant",subtitle:"General AI Assistant",placeholder:"MAYA से सवाल पूछिए..."},
-  friday:{title:"⚡ FRIDAY Assistant",subtitle:"Daily Work AI Assistant",placeholder:"FRIDAY को अपना काम बताइए..."}
- };
- return info[name]||info.beauty;
-}
-
-function openAgent(name){
- agent=name;
- const info=agentInfo(name);
+ beauty:["❤️ BEAUTY","आपकी अपनी AI साथी","Beauty से बात कीजिए..."],
+ maya:["🧠 MAYA","General AI Assistant","MAYA से सवाल पूछिए..."],
+ friday:["⚡ FRIDAY","आपका Project Manager","FRIDAY को काम बताइए..."]
+ }[n];
  showPage("chatpage");
- document.getElementById("agentTitle").textContent=info.title;
- document.getElementById("agentSubtitle").textContent=info.subtitle;
- input.placeholder=info.placeholder;
+ document.getElementById("agentTitle").textContent=info[0];
+ document.getElementById("agentSubtitle").textContent=info[1];
+ input.placeholder=info[2];
  renderChat();
 }
-
-function renderChat(){
- chat.innerHTML="";
- const list=histories[agent];
- if(!list.length){
-  const welcome={
-   beauty:"प्रणाम Suraj ji ❤️ कैसे हैं आप? खाना खा लिए?",
-   maya:"नमस्ते Suraj ji! मैं MAYA हूँ। बताइए, आज मैं आपकी क्या मदद करूँ?",
-   friday:"नमस्ते Suraj ji! मैं FRIDAY हूँ। आज आपके कौन-कौन से काम पूरे करने हैं?"
-  };
-  addMessage(welcome[agent],"ai");
-  return;
- }
- list.forEach(m=>addMessage(m.parts[0].text,m.role==="user"?"user":"ai"));
-}
-
-function addMessage(text,type){
- const d=document.createElement("div");
- d.className="msg "+type;
- d.textContent=text;
- chat.appendChild(d);
+function addMessage(t,c){
+ let d=document.createElement("div");
+ d.className="msg "+c;d.textContent=t;chat.appendChild(d);
  chat.scrollTop=chat.scrollHeight;
 }
-
-function loadHistory(){
- for(const name of ["beauty","maya","friday"]){
-  try{
-   histories[name]=JSON.parse(localStorage.getItem("history_"+name)||"[]");
-   if(!Array.isArray(histories[name]))histories[name]=[];
-  }catch(e){histories[name]=[];}
+function renderChat(){
+ chat.innerHTML="";
+ if(!histories[agent].length){
+  addMessage(agent==="beauty"?"प्रणाम Suraj ji ❤️ कैसे हैं आप? खाना खा लिए?":agent==="friday"?"नमस्ते Suraj ji! आपके तीन प्रोजेक्ट हैं। आज किस काम को आगे बढ़ाएँ?":"नमस्ते Suraj ji! बताइए क्या मदद करूँ?","ai");
+  return;
  }
+ histories[agent].forEach(m=>addMessage(m.parts[0].text,m.role==="user"?"user":"ai"));
 }
-
+function loadHistory(){
+ ["beauty","maya","friday"].forEach(n=>{
+  try{histories[n]=JSON.parse(localStorage.getItem("history_"+n)||"[]");if(!Array.isArray(histories[n]))histories[n]=[]}
+  catch(e){histories[n]=[]}
+ });
+}
 function saveHistory(){
- localStorage.setItem("history_"+agent,JSON.stringify(histories[agent].slice(-24)));
+ localStorage.setItem("history_"+agent,JSON.stringify(histories[agent].slice(-12)));
 }
-
 async function sendMessage(){
- const message=input.value.trim();
- if(!message)return;
- input.value="";
- addMessage(message,"user");
- histories[agent].push({role:"user",parts:[{text:message}]});
+ let m=input.value.trim();if(!m)return;
+ input.value="";addMessage(m,"user");
+ histories[agent].push({role:"user",parts:[{text:m}]});
  saveHistory();
  document.getElementById("send").disabled=true;
- status.textContent=agent.toUpperCase()+" जवाब सोच रहा है...";
+ status.textContent="जवाब आ रहा है...";
  try{
-  const response=await fetch(WORKER_URL,{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({agent:agent,contents:histories[agent].slice(-24)})
-  });
-  const data=await response.json();
-  if(!response.ok)throw new Error(data.error?.message||data.error||"AI जवाब नहीं मिला");
-  const reply=data.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("").trim();
-  if(!reply)throw new Error("खाली जवाब मिला");
+  let context=agent==="friday"?histories[agent].filter(x=>x.role==="user").slice(-1):histories[agent].slice(-8);
+  let r=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({agent:agent,contents:context})});
+  let d=await r.json();
+  if(!r.ok)throw Error(d.error?.message||d.error||"AI जवाब नहीं मिला");
+  let reply=d.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("").trim();
+  if(!reply)throw Error("खाली जवाब मिला");
   histories[agent].push({role:"model",parts:[{text:reply}]});
-  histories[agent]=histories[agent].slice(-24);
-  saveHistory();
-  addMessage(reply,"ai");
-  status.textContent="ऑनलाइन ❤️";
-  speak(reply);
+  histories[agent]=histories[agent].slice(-12);saveHistory();
+  addMessage(reply,"ai");status.textContent="ऑनलाइन ❤️";speak(reply);
  }catch(e){
-  histories[agent].pop();
-  saveHistory();
   addMessage("कनेक्शन में दिक्कत: "+e.message,"ai");
   status.textContent="कनेक्शन जाँचिए";
- }finally{
-  document.getElementById("send").disabled=false;
- }
+ }finally{document.getElementById("send").disabled=false}
 }
 document.getElementById("send").onclick=sendMessage;
-input.addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage();});
+input.addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage()});
 
-function speak(text){
- if(!voiceEnabled||!("speechSynthesis" in window))return;
+function speak(t){
+ if(!voiceEnabled||!("speechSynthesis"in window))return;
  speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(text);
- u.lang="hi-IN";u.rate=.9;
+ let u=new SpeechSynthesisUtterance(t);u.lang="hi-IN";u.rate=.95;
  speechSynthesis.speak(u);
 }
 function toggleVoice(){
  voiceEnabled=!voiceEnabled;
- if(!voiceEnabled&&"speechSynthesis" in window)speechSynthesis.cancel();
+ if(!voiceEnabled&&"speechSynthesis"in window)speechSynthesis.cancel();
  document.getElementById("voice").textContent=voiceEnabled?"🔊 आवाज़ बंद":"🔇 आवाज़ चालू";
 }
 function clearChat(){
  if(!confirm("इस AI की बातचीत साफ़ करें?"))return;
- histories[agent]=[];
- saveHistory();
- renderChat();
+ histories[agent]=[];saveHistory();renderChat();
 }
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SR){
- const rec=new SR();rec.lang="hi-IN";
- document.getElementById("mic").onclick=()=>{try{rec.start();}catch(e){}};
+ let rec=new SR();rec.lang="hi-IN";
+ document.getElementById("mic").onclick=()=>{try{rec.start()}catch(e){}};
  rec.onresult=e=>input.value=e.results[0][0].transcript;
 }else{
  document.getElementById("mic").onclick=()=>alert("इस ब्राउज़र में Voice Input उपलब्ध नहीं है।");
 }
-function openLink(url){window.open(url,"_blank");}
+function speakReport(){
+ speak("नमस्ते Suraj ji। BEAUTY AI वेबसाइट लाइव है। जवाब की गति और आवाज़ पर काम बाकी है। ZUP में COD ऑर्डर टेस्ट हुआ था, Delivery Partner सिस्टम की जाँच बाकी है। ZARVÉN CLOTHING का showroom प्लान तय है। आज पहले BEAUTY AI की गति सुधारें।");
+}
+function askFriday(){
+ openAgent("friday");
+ input.value="मेरे तीनों प्रोजेक्ट की स्थिति बताइए और आज का सबसे जरूरी अगला काम चुनिए।";
+}
+function saveProgress(){
+ let v=document.getElementById("progress").value.trim();if(!v)return;
+ let old=localStorage.getItem("project_updates")||"";
+ localStorage.setItem("project_updates",(old+"\n"+new Date().toLocaleString("hi-IN")+": "+v).trim());
+ document.getElementById("progress").value="";
+ document.getElementById("progressStatus").textContent="इस ब्राउज़र में प्रगति सेव हो गई।";
+}
+function openLink(u){window.open(u,"_blank")}
 function saveNotes(){
  localStorage.setItem("beauty_notes",document.getElementById("notes").value);
  alert("नोट सेव हो गया");
 }
 document.getElementById("notes").value=localStorage.getItem("beauty_notes")||"";
 function calculate(){
- const s=document.getElementById("calcInput").value.trim();
- if(!/^[0-9+\-*/().%\s]+$/.test(s)){
-  document.getElementById("calcResult").textContent="सही गणित लिखें";return;
- }
- try{
-  document.getElementById("calcResult").textContent="उत्तर: "+Function('"use strict";return ('+s+')')();
- }catch(e){
-  document.getElementById("calcResult").textContent="गलत हिसाब";
- }
+ let s=document.getElementById("calcInput").value.trim();
+ if(!/^[0-9+\-*/().%\s]+$/.test(s)){document.getElementById("calcResult").textContent="सही गणित लिखें";return}
+ try{document.getElementById("calcResult").textContent="उत्तर: "+Function('"use strict";return ('+s+')')()}
+ catch(e){document.getElementById("calcResult").textContent="गलत हिसाब"}
 }
-loadHistory();
-openAgent("beauty");
+loadHistory();openAgent("beauty");
 </script>
 </body>
- </html>
- 
+</html>
